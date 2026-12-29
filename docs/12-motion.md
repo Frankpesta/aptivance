@@ -77,7 +77,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
 
 ### 1. Home hero, on load
 
-The six portraits rise into their panels, one after another, as above. Under 1.5 seconds. The headline, text and buttons do not move. Panels keep their ground colour while a picture loads, so nothing flashes or shifts.
+The six portraits rise into their panels, one after another. Under 1.5 seconds. **This one is CSS, not GSAP**: GSAP loads after the page is interactive, so the finished portraits would show, vanish and rise again. Use `@keyframes` with only a `from` step, inside `prefers-reduced-motion: no-preference`. The `HeroMotion` code above shows the wrapper pattern for the scroll scenes. The headline, text and buttons do not move. Panels keep their ground colour while a picture loads, so nothing flashes or shifts.
 
 ### 2. Home hero, on choosing a person
 
@@ -139,11 +139,11 @@ Straightens from 14 degrees to 3 as it reaches the middle. `y: 70` to `0`.
 
 ### 7. Course page
 
-The hero portrait rises once on load. The work sample turns from 12 degrees to 4 as it arrives. Nothing else moves.
+The hero portrait rises once on load, in CSS like scene 1. The work sample turns from 12 degrees to 4 as it arrives. Nothing else moves.
 
 ### Other pages
 
-The frieze on About rises once on load, like scene 1. Courses, prices, contact and the certificate check have no scroll motion.
+The frieze on About rises once on load, in CSS like scene 1. Courses, prices, contact and the certificate check have no scroll motion.
 
 ## Dashboards
 

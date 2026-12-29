@@ -63,6 +63,14 @@ D21 and D22 are Franklin's proposals to make. Florence should agree to them in w
 
 **T8. GSAP on public pages only.** `DECIDED`. Dashboards use short CSS transitions. People work there daily and should not wait for motion.
 
+## Decided by Franklin on 29 December 2026
+
+**T10. Sign-up signs the student in at once.** `DECIDED`. They confirm their email later, so nobody is lost on the way to checkout. The cost is that sign-up can reveal whether an email is already registered. Rate limits slow that down. "Forgot your password?" still never reveals it.
+
+**T11. The pass line steps when pass marks differ.** `DECIDED`. One straight line when every module in view has the same mark, as drawn. Otherwise each column carries the line at its own mark.
+
+**T12. Videos are streamed only.** `DECIDED`. The download switch drawn on video rows in `design/AdminBuilder.dc.html` is not built. Files keep theirs.
+
 ## Message to send Florence
 
 Send this with the design link. It covers the defaults that change what gets built.

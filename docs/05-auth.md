@@ -284,7 +284,8 @@ Say "Too many tries. Wait 15 minutes, then try again." Do not lock the account, 
 
 - **Unverified students** can buy and start learning. A banner asks them to confirm their email. They must confirm before a certificate is issued, because it carries their identity.
 - **Resetting a password** also marks the email as verified, since the link proves they own it.
-- **Signing up with an email already in use** shows the same "check your email" screen as a new sign-up. The email says an account exists and links to sign in.
+- **Signing up** starts a session at once and returns the person to where they were, such as checkout (T10).
+- **Signing up with an email already in use** starts no session and changes nothing. The screen says "Check your email", and the email says an account exists and links to sign in. This does reveal that the email is known, which T10 accepts. The limit on sign-ups for each IP slows anyone testing a list.
 - **The first owner** is made with `npx convex run admin/bootstrap:createOwner '{"email":"...","name":"..."}'`. It is an internal function, works only while no owner exists, and sends an invitation. No password is ever typed into a script.
 - **New admins** come only from an owner's invitation in `/admin/team`. The sign-up path always writes `role: "student"` and ignores any role it is sent.
 - **The last owner** cannot be removed or demoted.
@@ -292,7 +293,7 @@ Say "Too many tries. Wait 15 minutes, then try again." Do not lock the account, 
 
 ## Tests that must exist
 
-1. A student calling an admin function gets `FORBIDDEN`. Loop over every function in `convex/admin`.
+1. A student calling an admin function gets `FORBIDDEN`. Loop over every public function in `convex/admin` and in every `admin.ts` file, such as `catalogue/admin.ts`.
 2. A suspended user is refused while their access token is still valid.
 3. A reset link works once, then fails. An expired one fails.
 4. Reset revokes the other sessions.

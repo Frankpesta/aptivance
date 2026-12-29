@@ -95,7 +95,7 @@ Until Phase 4 exists, use `admin/students.grantAccess` to enrol test students.
 **Read**: `08`, `06` (payments), `09` (payment emails), `11` (pricing, checkout, payments).
 **Needs from Florence**: D2 to D7 and D17 answered. Paystack account verified. International payments requested.
 
-1. Plans and prices in the admin area, and the public pricing page.
+1. The public header, footer, course list and course page, moved here from Phase 6 because Journey 1 starts there. Still pages only, no motion. Then plans and prices in the admin area, and the public pricing page.
 2. `checkout.start` and the checkout page.
 3. `signature.ts`, the webhook, `fulfil`.
 4. The return page, `confirm`, and the reconcile job.
@@ -129,7 +129,7 @@ Until Phase 4 exists, use `admin/students.grantAccess` to enrol test students.
 **Needs from Florence**: D16 and D18, plus words for About, Contact and FAQ, and for every course: the promise, outcomes, what students finish with, and who it is for.
 
 1. Issue, PDF, download, `/verify`.
-2. Every public page, server-rendered, matching the design.
+2. The rest of the public pages, server-rendered, matching the design: home, About, Contact, `/verify`.
 3. Page titles, sitemap, structured data, share images.
 4. Motion scenes, in the order in `12-motion.md`, after the still pages are finished and approved.
 

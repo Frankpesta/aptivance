@@ -10,6 +10,15 @@ export const role = v.union(v.literal("admin"), v.literal("student"));
 export const currency = v.union(v.literal("NGN"), v.literal("USD"));
 export const publishState = v.union(v.literal("draft"), v.literal("published"));
 
+export const portrait = v.union(
+  v.literal("lead"),
+  v.literal("ea"),
+  v.literal("crm"),
+  v.literal("pm"),
+  v.literal("cust"),
+  v.literal("prompt"),
+);
+
 export const question = v.object({
   id: v.string(),
   type: v.union(v.literal("single"), v.literal("multiple"), v.literal("boolean")),
@@ -32,6 +41,7 @@ export default defineSchema({
   users: defineTable({
     email: v.string(), // trimmed and lower-cased
     name: v.string(), // printed on certificates
+    searchText: v.string(), // name and email, kept in step whenever either changes
     role,
     isOwner: v.boolean(), // may add and remove admins
     emailVerifiedAt: v.optional(v.number()),
@@ -44,7 +54,7 @@ export default defineSchema({
   })
     .index("by_email", ["email"])
     .index("by_role", ["role"])
-    .searchIndex("search_name", { searchField: "name", filterFields: ["role"] }),
+    .searchIndex("search_people", { searchField: "searchText", filterFields: ["role"] }),
 
   passwords: defineTable({
     userId: v.id("users"),
@@ -93,11 +103,16 @@ export default defineSchema({
     summary: v.string(),
     promise: v.string(), // "Run a project from first idea to finished job"
     outcomes: v.array(v.string()), // finishes the sentence "By the end, you can..."
+    skills: v.array(v.string()), // four short lines for "What do you want to be good at?" on the home page
     finishWith: v.string(), // "A full project plan, built on a real brief"
-    goodFor: v.array(v.string()),
+    workSummary: v.string(), // "You make this": the paragraph about the final project
+    closingLine: v.string(), // last heading on the course page
+    goodFor: v.array(v.string()), // kinds of people: "Team leads", "founders"
+    forYouIf: v.array(v.string()), // "This is for you if" on the course page
     notFor: v.array(v.string()),
     relatedCourseIds: v.array(v.id("courses")), // "Goes well with", up to three
     categoryId: v.id("categories"),
+    portrait: v.optional(portrait), // absent until a drawing exists. Then the field colour is shown
     coverKey: v.optional(v.string()),
     state: publishState,
     firstPublishedAt: v.optional(v.number()),
@@ -149,7 +164,20 @@ export default defineSchema({
     status: v.union(v.literal("uploading"), v.literal("processing"), v.literal("ready"), v.literal("failed")),
     durationSeconds: v.optional(v.number()),
     captions: v.boolean(),
-  }).index("by_provider", ["providerId"]),
+    detachedAt: v.optional(v.number()), // set when no lesson uses it. Clean-up reads this
+  })
+    .index("by_provider", ["providerId"])
+    .index("by_detached", ["detachedAt"]),
+
+  uploads: defineTable({
+    // One row for each file upload we allowed. Clean-up deletes those never attached
+    key: v.string(),
+    userId: v.id("users"),
+    purpose: v.union(v.literal("material"), v.literal("submission"), v.literal("cover"), v.literal("site")),
+    attachedAt: v.optional(v.number()),
+  })
+    .index("by_key", ["key"])
+    .index("by_attached", ["attachedAt"]),
 
   materials: defineTable({
     courseId: v.id("courses"),
@@ -246,7 +274,8 @@ export default defineSchema({
     kind: v.union(v.literal("enrol"), v.literal("upgrade"), v.literal("manual")),
     planId: v.id("plans"),
     courseId: v.optional(v.id("courses")),
-    amount: v.number(),
+    amount: v.number(), // through Paystack. 0 for a manual payment
+    offlineAmount: v.optional(v.number()), // paid outside Paystack. Counts towards upgrades, not revenue
     currency,
     status: v.union(
       v.literal("pending"),
@@ -272,6 +301,8 @@ export default defineSchema({
     .index("by_reference", ["reference"])
     .index("by_user", ["userId"])
     .index("by_status_paid_at", ["status", "paidAt"])
+    .index("by_paid_at", ["paidAt"])
+    .index("by_refunded_at", ["refundedAt"])
     .index("by_status", ["status"]),
 
   webhookEvents: defineTable({
@@ -301,6 +332,7 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_user_course", ["userId", "courseId"])
     .index("by_course", ["courseId"])
+    .index("by_plan", ["planId"])
     .index("by_payment", ["paymentId"])
     .index("by_expiry", ["expiresAt"]),
 
@@ -427,10 +459,24 @@ export default defineSchema({
     views: v.number(),
     visitors: v.number(),
     enrollments: v.number(),
-    revenueNgn: v.number(),
+    revenueNgn: v.number(), // paid that day, before refunds
     revenueUsd: v.number(),
+    refundsNgn: v.number(), // refunded that day, whenever it was paid
+    refundsUsd: v.number(),
     completions: v.number(),
   }).index("by_day", ["day"]),
+
+  dailyCourseStats: defineTable({
+    // The same for one course, so the overview can filter without reading payments
+    day: v.string(),
+    courseId: v.id("courses"),
+    enrollments: v.number(),
+    revenueNgn: v.number(),
+    revenueUsd: v.number(),
+    refundsNgn: v.number(),
+    refundsUsd: v.number(),
+    completions: v.number(),
+  }).index("by_course_day", ["courseId", "day"]),
 
   auditLog: defineTable({
     actorId: v.id("users"),

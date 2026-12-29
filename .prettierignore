@@ -1,0 +1,9 @@
+.next
+convex/_generated
+design
+docs
+public/art
+assets
+pnpm-lock.yaml
+CLAUDE.md
+.claude

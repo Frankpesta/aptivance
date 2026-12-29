@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Same values as docs/10-design-system.md. Change both together. */
+@theme static {
+  /* Remove Tailwind's own colours, so only brand tokens exist */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentcolor;
+
+  --color-kola: #46122f;
+  --color-kola-deep: #2e0a1f;
+  --color-kola-soft: #6b2a4c;
+  --color-berry: #8a2c55;
+  --color-rose: #b4567d;
+  --color-blush: #f1c6cd;
+  --color-petal: #f6e4e6;
+  --color-marigold: #ffb81c;
+  --color-lagoon: #1d5c63;
+  --color-mist: #cfe3e1;
+  --color-ink: #24121c;
+  --color-ink-soft: #59414d;
+  --color-ink-muted: #6f5a65;
+  --color-line: #e9dbe0;
+  --color-line-strong: #d9a3b0;
+  --color-field: #9c7f8b;
+  --color-petal-ink: #6f3f55;
+  --color-rule: #efe0e4;
+  --color-focus: #c98200;
+  --color-short: #d98aa0;
+  --color-track: #8e7480;
+  --color-disabled: #f3edef;
+  --color-lagoon-deep: #134348;
+  --color-lagoon-soft: #2b7078;
+  --color-good: #0e4b35;
+  --color-good-icon: #17694a;
+  --color-good-bg: #ddf0e7;
+  --color-wait: #5c3c00;
+  --color-wait-bg: #ffe9b8;
+  --color-bad: #7e1527;
+  --color-bad-link: #9b1c31;
+  --color-bad-bg: #f9dde1;
+  --color-neutral-bg: #efe6e9;
+
+  --font-sans: var(--font-familjen), "Trebuchet MS", sans-serif;
+
+  --text-display: clamp(3.125rem, 6.6vw, 6.125rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.042em;
+  --text-title: clamp(2.5rem, 5.4vw, 4.75rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(2.125rem, 4.4vw, 3.875rem);
+  --text-heading--line-height: 1.03;
+  --text-heading--letter-spacing: -0.032em;
+  --text-app-title: clamp(1.75rem, 3vw, 2.375rem);
+  --text-app-title--line-height: 1.1;
+  --text-app-title--letter-spacing: -0.025em;
+
+  --radius-control: 4px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* Put data-ground="kola" on any dark plum area. The usual ring is too faint there. */
+  [data-ground="kola"] :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+}
+
+@utility gutter {
+  padding-inline: max(4vw, 20px);
+}
+
+@utility section-y {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+@utility skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 50;
+  background: var(--color-kola);
+  color: var(--color-white);
+  padding: 12px 20px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+
+  &:focus {
+    top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

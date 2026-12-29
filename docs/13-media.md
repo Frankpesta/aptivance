@@ -65,4 +65,4 @@ Cloudflare R2, private bucket, through `@convex-dev/r2`. Convex's own file stora
 
 ## Clean-up
 
-A daily job deletes uploads that were never attached to anything after 24 hours, and videos whose lesson was deleted more than 30 days ago. The 30 days give time to undo a mistake.
+Every upload address we hand out is recorded in `uploads`, and saving the file marks it attached. A daily job deletes uploads that were never attached to anything after 24 hours, and videos whose `detachedAt` is more than 30 days ago. The 30 days give time to undo a mistake.

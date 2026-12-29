@@ -169,7 +169,7 @@ The page never treats the web address as proof of payment.
 
 ## Upgrades
 
-`amount = newPlanPrice - amountAlreadyPaidForThisCourse`, in the same currency. If the result is zero or less, the upgrade is not offered. If they paid in another currency, ask them to contact Aptivance. An upgrade raises `liveCreditsTotal` and keeps `liveCreditsUsed`.
+`amount = newPlanPrice - amountAlreadyPaidForThisCourse`, in the same currency, where the amount paid is `amount` plus `offlineAmount` over the student's paid payments for that course. If the result is zero or less, the upgrade is not offered. If they paid in another currency, ask them to contact Aptivance. An upgrade raises `liveCreditsTotal` and keeps `liveCreditsUsed`.
 
 ## Refunds
 

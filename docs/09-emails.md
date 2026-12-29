@@ -71,6 +71,7 @@ mutation changes data
 | `SessionBooked` | Student, admin | Booked | `booked:<bookingId>:<role>` | Your session is booked for {date} |
 | `SessionChanged` | Student | Moved or cancelled | `changed:<bookingId>:<time>` | Your session on {date} has changed |
 | `SessionReminder` | Student | 24 hours and 1 hour before | `remind:<bookingId>:<24h or 1h>` | Your session is tomorrow / in an hour |
+| `NewTimes` | Students with credits left | Admin adds times after none were open | `times:<batchId>:<userId>` | New times are open for your sessions |
 | `CertificateIssued` | Student | PDF ready | `cert:<certificateId>` | Your certificate for {course} |
 | `ContactMessage` | Aptivance | Contact form | `contact:<messageId>` | {name} asked about {topic} |
 | `AdminAlert` | Admins | Payment needs review, dispute, email bounce | `alert:<kind>:<id>` | Needs your attention: {thing} |

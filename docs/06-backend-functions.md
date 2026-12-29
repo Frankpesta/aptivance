@@ -85,11 +85,13 @@ Who may call: **anyone**, **student** (signed in), **enrolled** (live access to 
 | `live/student.overview` | Q | student | Credits left, upcoming, past. Open times only if eligible |
 | `live/student.book` | M | enrolled | Checks plan, credits, slot, and at least 12 hours' notice |
 | `live/student.cancel` | M | student | Own booking. Credit returns if at least 12 hours before |
+| `live/student.move` | M | student | "Change time". Own booking, to another open time, at least 12 hours before. One transaction, so the old time is never lost to a failed move |
+| `live/student.join` | M | student | Own booking. Returns the meeting link from 10 minutes before the start until the end, by the server's clock |
 | `live/admin.openSlots` | M | admin | One or a weekly pattern. Refuses overlaps |
 | `live/admin.week` | Q | admin | |
 | `live/admin.setMeetingUrl`, `move`, `cancel`, `markDone` | M | admin | Admin cancelling always returns the credit |
 
-`meetingUrl` must be `https`. The student's query returns it only from 10 minutes before the start until the end.
+`meetingUrl` must be `https`. No query ever returns it to a student, only whether one has been added. A live query does not run again just because time has passed, so `live/student.join` checks the time when the button is pressed.
 
 ## certificates
 
@@ -117,7 +119,7 @@ Who may call: **anyone**, **student** (signed in), **enrolled** (live access to 
 | `admin/team.invite`, `remove` | M | owner | |
 | `admin/settings.update` | M | owner | |
 
-`grantAccess` covers a student who paid by bank transfer outside Paystack. It creates an enrolment and a payment of kind `manual` with amount 0, so revenue is not overstated.
+`grantAccess` covers a student who paid by bank transfer outside Paystack. It creates an enrolment and a payment of kind `manual` with amount 0, so revenue is not overstated. What the student paid goes in `offlineAmount`, so a later upgrade charges the right difference.
 
 ## Error codes
 
@@ -137,6 +139,7 @@ Each carries a `message` written for the person reading it: what happened, then 
 | `auth.cleanUp` | Daily | Deletes expired sessions and tokens |
 | `access.expire` | Hourly | Marks enrolments past `expiresAt` |
 | `emails.cleanUp` | Daily | Component clean-up functions |
+| `media.cleanUp` | Daily | Uploads never attached after 24 hours, and videos detached for 30 days |
 | `certificates.retry` | Every 30 minutes | Certificates with no PDF yet |
 
 Nigeria does not change its clocks, so a fixed UTC time is safe.

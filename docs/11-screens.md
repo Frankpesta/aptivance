@@ -16,7 +16,7 @@ Tell a visitor what they will gain and what they will learn. How the platform wo
 |---|---|---|
 | Hero: "Be the one who..." | Let the visitor pick who they want to be. Choosing a portrait changes the headline, the line below and the course link | One entry for each course: `content/public.site`, key `home.people` |
 | Same Monday. Different you | Show the change in four ordinary moments | `home.monday` |
-| What do you want to be good at? | What each course teaches, what you finish with, who it suits | All six courses by name: `outcomes`, `finishWith`, `goodFor` |
+| What do you want to be good at? | What each course teaches, what you finish with, who it suits | All six courses by name: `skills`, `finishWith`, `goodFor` |
 | Leave with work you can put on the table | Show the work itself | Drawn samples. Captions from `finishWith` |
 | Where one good skill can take you | Up, across, out, forward | Fixed |
 | Bring the problem on your desk | One-to-one help as a benefit | Fixed. Hidden if no published plan has live sessions |
@@ -114,7 +114,7 @@ The brief, a text box, a file area, "Send to my tutor". Then: "Sent on Friday 15
 
 Show credits left: "3 of 4 sessions left". States: no eligible plan (explain and offer the upgrade), no credits left, no open times ("No times are open this week. We will email you when new ones are added"). Times are shown in the student's own time zone, with "Lagos time" beside them when it differs.
 
-The design gives two sessions in the same week as an example of booking ahead. The "Join session" button is disabled until 10 minutes before, and says when it will work.
+The design gives two sessions in the same week as an example of booking ahead. The "Join session" button is disabled until 10 minutes before, and says when it will work. Pressing it asks the server for the link. "Change time" moves the booking.
 
 ### Grades and certificates, `/learn/results`, `design/Results.dc.html`
 
@@ -143,7 +143,8 @@ Drag to reorder, with "Move up" and "Move down" for keyboards. Removing a field 
 ### Course builder, `/admin/courses/[id]`, `design/AdminBuilder.dc.html`
 
 - Text saves as they type, after a one-second pause, with "Saved" shown quietly. Publishing is always a button.
-- Tabs: Modules, Details, Prices. Details holds the title, field, cover, and everything the public page sells with: promise, outcomes, what students finish with, who it is for, and who should pick something else. Each module has a "What this lets students do" box. Give each a one-line example, because this wording decides whether people buy.
+- Tabs: Modules, Details, Prices. Details holds the title, field, cover, and everything the public page sells with: promise, home page skills, outcomes, the work they make, what students finish with, the closing line, who it is for, and who should pick something else. Each module has a "What this lets students do" box. Give each a one-line example, because this wording decides whether people buy.
+- Video rows have no download switch (T12). File rows do.
 - The quiz editor opens in a side panel. "Try it as a student" runs it without saving.
 - Video upload shows real progress, survives moving to another module, and warns before the tab is closed.
 - "Publish" lists every problem with a link to each.

@@ -6,7 +6,7 @@ Covers FR-ADM-6. Ranges: 7, 30 and 90 days, and a custom range. A course filter 
 
 | Number | How it is worked out |
 |---|---|
-| Revenue | Sum of `payments.amount` with status `paid` and `paidAt` in range. Naira and dollars are never added together. Refunds are taken off on the day of the refund. Before Paystack's fees, and the label says so |
+| Revenue | Sum of `payments.amount` with `paidAt` in range, **including payments refunded later**, minus those with `refundedAt` in range. So a refund is taken off once, on its own day. Naira and dollars are never added together. Before Paystack's fees, and the label says so |
 | New enrolments | Payments of kind `enrol` that were paid, plus access given by hand, by day |
 | Website visits | Visitors for each day, added up. Someone who comes on three days counts three times |
 | Students who finish | Enrolments in this course that are `completed`, divided by all enrolments that are not `revoked`. All time, not the range |
@@ -16,7 +16,7 @@ Show the definition of each number behind a small "What is this?" button. Floren
 
 A completion rate for a course with fewer than 10 students shows as "7 of 9 finished", not a percentage.
 
-`dailyStats` holds finished days. Today is counted live. That way the overview reads at most 91 rows.
+`dailyStats` holds finished days. Today is counted live. That way the overview reads at most 91 rows. With a course chosen it reads `dailyCourseStats` instead. Visits have no course, so that number stays the same and says so.
 
 ## Counting visits
 
@@ -49,7 +49,7 @@ Measured on a mid-range Android phone over slow 4G, the way many students will v
 | Largest Contentful Paint | 2.5 s | 3.0 s |
 | Interaction to Next Paint | 200 ms | 200 ms |
 | Cumulative Layout Shift | 0.05 | 0.1 |
-| JavaScript, compressed, first load | 130 KB, with GSAP later | 220 KB |
+| JavaScript, compressed, first load | 160 KB, with GSAP later. Next.js and React alone use about 130 KB, so our own code gets about 30 KB | 220 KB |
 | Lighthouse performance | 90 | not scored |
 
 How:

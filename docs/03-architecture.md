@@ -37,6 +37,8 @@ Install the latest stable release of each at Phase 0 and commit the lockfile. Th
 | @gsap/react | 2.1.2 | `useGSAP` |
 | lenis | 1.3.32 | Optional. See `12-motion.md` |
 
+TypeScript stays on 6.0, because `eslint-config-next` 16.5 does not support 7 yet. ESLint stays on 9.
+
 Also: `jose` (tokens), `zod` (forms), `@react-pdf/renderer` (certificates), `@dnd-kit/core` and `@dnd-kit/sortable` (reordering), `vitest`, `@playwright/test`, `@axe-core/playwright`.
 
 ## Folders

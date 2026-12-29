@@ -6,7 +6,7 @@ Two halves, one family.
 
 **The public site is about people.** It answers one question: who will you be after this course? Its signature is the portraits, six working people, one for each course. Headlines name an ability: "Be the one who runs the project." The learning system stays out of sight.
 
-**The dashboards are about reaching a standard.** Their signature is the pass line: a marigold rule that scores rise to meet and cross. It appears in the student home, quiz result and grading screen, and always means the pass mark. It is also in the logo. It does not appear elsewhere on the public site.
+**The dashboards are about reaching a standard.** Their signature is the pass line: a marigold rule that scores rise to meet and cross. It appears in the student home, quiz result and grading screen, and always means the pass mark. When modules have different pass marks it steps from column to column (T11). It is also in the logo. It does not appear elsewhere on the public site.
 
 Everything around both stays quiet: flat colour, square blocks, one typeface.
 
@@ -30,6 +30,14 @@ Everything around both stays quiet: flat colour, square blocks, one typeface.
 | `line` | `#E9DBE0` | Row rules on white |
 | `line-strong` | `#D9A3B0` | Row rules on petal |
 | `field` | `#9C7F8B` | Input borders |
+| `petal-ink` | `#6F3F55` | Supporting text on petal and blush |
+| `rule` | `#EFE0E4` | Faint rules inside drawn work samples |
+| `focus` | `#C98200` | Focus ring on light grounds. On kola, use marigold |
+| `short` | `#D98AA0` | A score column below the pass mark |
+| `track` | `#8E7480` | A switch that is off |
+| `disabled` | `#F3EDEF` | Ground of a field that cannot be used |
+| `lagoon-deep` | `#134348` | Text on mist |
+| `lagoon-soft` | `#2B7078` | Lighter shapes on lagoon, in artwork |
 
 Status colours are kept apart from the brand and always come with a word:
 
@@ -45,7 +53,7 @@ Status colours are kept apart from the brand and always come with a word:
 - White text goes on `kola`, `kola-soft`, `berry`, `lagoon` and `rose` only.
 - Never put white text on marigold. Use `kola` or `kola-deep`.
 - Never put marigold text on white or petal. On kola it is fine.
-- On petal, supporting text is `#59313F`.
+- On petal, supporting text is `petal-ink`.
 
 The site has one light theme. A dark theme is not in scope.
 
@@ -70,24 +78,35 @@ The site has one light theme. A dark theme is not in scope.
   --color-line: #e9dbe0;
   --color-line-strong: #d9a3b0;
   --color-field: #9c7f8b;
+  --color-petal-ink: #6f3f55;
+  --color-rule: #efe0e4;
+  --color-focus: #c98200;
+  --color-short: #d98aa0;
+  --color-track: #8e7480;
+  --color-disabled: #f3edef;
+  --color-lagoon-deep: #134348;
+  --color-lagoon-soft: #2b7078;
   --color-good: #0e4b35;
+  --color-good-icon: #17694a;
   --color-good-bg: #ddf0e7;
   --color-wait: #5c3c00;
   --color-wait-bg: #ffe9b8;
   --color-bad: #7e1527;
+  --color-bad-link: #9b1c31;
   --color-bad-bg: #f9dde1;
+  --color-neutral-bg: #efe6e9;
 
   --font-sans: var(--font-familjen), "Trebuchet MS", sans-serif;
 
-  --text-display: clamp(2.75rem, 6.4vw, 5.75rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
+  --text-display: clamp(3.125rem, 6.6vw, 6.125rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.042em;
   --text-title: clamp(2.5rem, 5.4vw, 4.75rem);
   --text-title--line-height: 1;
   --text-title--letter-spacing: -0.035em;
-  --text-heading: clamp(2.125rem, 4.2vw, 3.625rem);
-  --text-heading--line-height: 1.04;
-  --text-heading--letter-spacing: -0.03em;
+  --text-heading: clamp(2.125rem, 4.4vw, 3.875rem);
+  --text-heading--line-height: 1.03;
+  --text-heading--letter-spacing: -0.032em;
   --text-app-title: clamp(1.75rem, 3vw, 2.375rem);
   --text-app-title--line-height: 1.1;
   --text-app-title--letter-spacing: -0.025em;
@@ -120,8 +139,8 @@ Keep body lines under 68 characters. Use `text-wrap: balance` on headings and `p
 
 ## Space and shape
 
-- Content width 1280 px. Page gutters `max(5vw, 20px)`.
-- Section padding 96 to 112 px on desktop, 64 px on phones.
+- Content width 1280 px. Page gutters `max(4vw, 20px)`.
+- Section padding `clamp(72px, 9vw, 128px)`.
 - Space between related things: 8, 12, 16, 24. Between groups: 32, 44, 56, 80.
 - **Corners**: controls 4 px. Panels, columns and images are square. Round corners belong only to switches, the play button and seals.
 - **Shadow**: only one, and it is solid. `14px 14px 0 kola` under a certificate or a work sample, because it is a sheet of paper. No blurred shadows anywhere else. Dialogs use a dark overlay.

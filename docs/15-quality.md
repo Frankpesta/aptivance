@@ -50,6 +50,8 @@ Set in `next.config.ts`: a Content Security Policy with no `unsafe-eval` in prod
 
 The policy must allow the Convex deployment (`https` and `wss`), the Stream player and its video hosts, and the R2 host. Paystack is a full page redirect, so it needs no entry.
 
+Scripts are allowed with `unsafe-inline`. Next.js puts small inline scripts in every page, and approving them one by one with a nonce would stop public pages from being cached. The defence against injected scripts is escaping, cleaned Markdown and no outside script hosts.
+
 ### Secrets
 
 - Never in the repository. `.env*.local` is ignored. Add a secret scan to CI.

@@ -32,7 +32,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | `goodFor` | Sales staff, freelancers, business owners, marketers |
 | Goes well with | CRM Management, Customer Relationship, Prompt Engineering |
 
-**Home page list, "What do you want to be good at?"**
+**`skills`, home page list, "What do you want to be good at?"**
 
 - Describe exactly who you want to sell to
 - Build a list of real people, not random numbers
@@ -47,7 +47,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - Follow up without becoming a nuisance
 - Tell which leads deserve your time today
 
-**The work they make**: Your final project is a working prospect list for a real business, with a message and follow-up plan for each kind of buyer. You can start using it the same week.
+**`workSummary`, the work they make**: Your final project is a working prospect list for a real business, with a message and follow-up plan for each kind of buyer. You can start using it the same week.
 
 | Module | `benefit` | `summary` |
 |---|---|---|
@@ -58,7 +58,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | Sorting | Spend your time on the right people | Ask the few questions that show who is ready, who is not yet, and who never will be. |
 | Final project | Build a list you can sell from | Choose a business, find its prospects and write the messages. This is the work you take with you. |
 
-**For you if**
+**`forYouIf`**
 
 - You sell something and wait for people to find you
 - You want to offer lead generation as a service
@@ -70,7 +70,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - You are looking for contact lists to buy
 - You already lead an outbound sales team
 
-**Closing line**: Your next client is out there. Go and find them.
+**`closingLine`**: Your next client is out there. Go and find them.
 
 ## Executive Assistance
 
@@ -88,7 +88,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | `goodFor` | Office assistants, secretaries, virtual assistants, people returning to work |
 | Goes well with | Project Management, Prompt Engineering, Customer Relationship |
 
-**Home page list, "What do you want to be good at?"**
+**`skills`, home page list, "What do you want to be good at?"**
 
 - Run a crowded calendar without clashes
 - Clear an inbox that is not your own
@@ -103,7 +103,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - Book a trip that survives a delay
 - Say no on someone’s behalf, politely
 
-**The work they make**: Your final project is a full handbook for one executive: calendar rules, inbox system, meeting brief and travel plan. Show it in an interview to prove how you work.
+**`workSummary`, the work they make**: Your final project is a full handbook for one executive: calendar rules, inbox system, meeting brief and travel plan. Show it in an interview to prove how you work.
 
 | Module | `benefit` | `summary` |
 |---|---|---|
@@ -114,7 +114,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | Trust | Be told things in confidence | Handle private information, awkward callers and last-minute changes with care. |
 | Final project | Run a full week | Take one executive’s real-life mess and turn it into a week that works. |
 
-**For you if**
+**`forYouIf`**
 
 - You assist someone now and learned by guessing
 - You want to work as a virtual assistant
@@ -126,7 +126,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - You are looking for company secretary training, which is a legal role
 - You already support several executives at once
 
-**Closing line**: Somebody’s chaos is waiting for you to fix it.
+**`closingLine`**: Somebody’s chaos is waiting for you to fix it.
 
 ## CRM Management
 
@@ -144,7 +144,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | `goodFor` | Sales administrators, operations staff, virtual assistants, small business owners |
 | Goes well with | Lead Generation, Customer Relationship, Executive Assistance |
 
-**Home page list, "What do you want to be good at?"**
+**`skills`, home page list, "What do you want to be good at?"**
 
 - Set up a CRM around how a team really sells
 - Clean records nobody trusts
@@ -159,7 +159,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - Automate the follow-ups people forget
 - Build a report the team checks every Monday
 
-**The work they make**: Your final project is a CRM set up for a real or sample business: clean contacts, a sales pipeline, automatic reminders and one clear report.
+**`workSummary`, the work they make**: Your final project is a CRM set up for a real or sample business: clean contacts, a sales pipeline, automatic reminders and one clear report.
 
 | Module | `benefit` | `summary` |
 |---|---|---|
@@ -170,7 +170,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | Reports | Answer “how are we doing?” in one look | Show what is open, what is stuck and what is likely to close. |
 | Final project | Hand over a system that works | Set up a full CRM and explain it to someone who will use it. |
 
-**For you if**
+**`forYouIf`**
 
 - Your customer details live in chats, notebooks and three spreadsheets
 - You are the person everyone asks about “the system”
@@ -182,7 +182,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - You want to learn how to talk to customers. See Customer Relationship
 - You are a software developer building integrations
 
-**Closing line**: Every lost follow-up was a sale. Stop losing them.
+**`closingLine`**: Every lost follow-up was a sale. Stop losing them.
 
 ## Project Management
 
@@ -200,7 +200,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | `goodFor` | Team leads, coordinators, office managers, founders |
 | Goes well with | Executive Assistance, Prompt Engineering, Customer Relationship |
 
-**Home page list, "What do you want to be good at?"**
+**`skills`, home page list, "What do you want to be good at?"**
 
 - Turn a vague request into a plan with dates
 - Build a budget and defend it in a meeting
@@ -215,7 +215,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - Lead a team that does not report to you
 - Hand over a finished job with nothing loose
 
-**The work they make**: Your final project is a full plan: scope, schedule, budget and risks, built from a real brief and marked by your tutor. Show it in an interview, or use it as the template for your next job.
+**`workSummary`, the work they make**: Your final project is a full plan: scope, schedule, budget and risks, built from a real brief and marked by your tutor. Show it in an interview, or use it as the template for your next job.
 
 | Module | `benefit` | `summary` |
 |---|---|---|
@@ -228,7 +228,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | Closing | Finish cleanly and get paid | Hand over, collect what is owed and keep the lessons. |
 | Final project | Put it all together | Plan a full project from a real brief. This is the work you take with you. |
 
-**For you if**
+**`forYouIf`**
 
 - You already run projects, but nobody taught you how
 - You want to move into a coordinator or manager role
@@ -240,7 +240,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - You are preparing for an outside exam. This course does not replace its syllabus
 - You have managed large programmes for years
 
-**Closing line**: Your next project could be the one that goes right.
+**`closingLine`**: Your next project could be the one that goes right.
 
 ## Customer Relationship
 
@@ -258,7 +258,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | `goodFor` | Customer service staff, account managers, shop and salon owners, front-desk teams |
 | Goes well with | CRM Management, Lead Generation, Executive Assistance |
 
-**Home page list, "What do you want to be good at?"**
+**`skills`, home page list, "What do you want to be good at?"**
 
 - Hear what a customer is really asking for
 - Calm an angry one without giving everything away
@@ -273,7 +273,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - Check in so people are glad to hear from you
 - Spot who is about to leave, and act
 
-**The work they make**: Your final project is a care plan for a real or sample business: the moments that matter, the replies to use, and how to win back a customer who has gone quiet.
+**`workSummary`, the work they make**: Your final project is a care plan for a real or sample business: the moments that matter, the replies to use, and how to win back a customer who has gone quiet.
 
 | Module | `benefit` | `summary` |
 |---|---|---|
@@ -284,7 +284,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | Staying in touch | Be remembered for the right reasons | Plan the small contacts that bring people back. |
 | Final project | Write the care plan | Map one customer’s journey and prepare the words for each moment. |
 
-**For you if**
+**`forYouIf`**
 
 - You deal with customers every day and some days are hard
 - People buy from you once and never return
@@ -296,7 +296,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - You need to find new customers first. See Lead Generation
 - You want legal advice about consumer complaints
 
-**Closing line**: The customers you keep are the business you build.
+**`closingLine`**: The customers you keep are the business you build.
 
 ## Prompt Engineering
 
@@ -314,7 +314,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | `goodFor` | Writers, analysts, assistants, marketers, managers |
 | Goes well with | Executive Assistance, Lead Generation, Project Management |
 
-**Home page list, "What do you want to be good at?"**
+**`skills`, home page list, "What do you want to be good at?"**
 
 - Write a brief that an AI tool can follow
 - Give examples that fix the result
@@ -329,7 +329,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - Know what should never go into an AI tool
 - Save hours on work you do every week
 
-**The work they make**: Your final project is a set of prompts for work you really do: each one written, tested on real examples, improved, and explained so a colleague can use it.
+**`workSummary`, the work they make**: Your final project is a set of prompts for work you really do: each one written, tested on real examples, improved, and explained so a colleague can use it.
 
 | Module | `benefit` | `summary` |
 |---|---|---|
@@ -340,7 +340,7 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 | Bigger jobs | Split a hard task into easy ones | Chain steps together and keep control of each one. |
 | Final project | Build your own prompt library | Write, test and improve prompts for your real work. |
 
-**For you if**
+**`forYouIf`**
 
 - You use AI tools but the answers are never quite right
 - You write, research or report for a living
@@ -352,4 +352,4 @@ The grouping is a proposal. With only six courses, the home page lists courses b
 - You want a tool that needs no checking. None exists
 - You are not allowed to use AI tools at work
 
-**Closing line**: The tool is ready. Learn how to ask.
+**`closingLine`**: The tool is ready. Learn how to ask.

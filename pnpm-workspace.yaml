@@ -1,0 +1,8 @@
+# esbuild checks its own binary when installed. Nothing else may run install scripts.
+allowBuilds:
+  esbuild: true
+
+# React Email asks for domutils 3, which has two high-severity advisories.
+# Remove this once html-to-text moves to 4.1 or later. tests/unit/email-render.test.ts guards it.
+overrides:
+  domutils: ^4.1.0
