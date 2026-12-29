@@ -286,7 +286,7 @@ Say "Too many tries. Wait 15 minutes, then try again." Do not lock the account, 
 - **Resetting a password** also marks the email as verified, since the link proves they own it.
 - **Signing up** starts a session at once and returns the person to where they were, such as checkout (T10).
 - **Signing up with an email already in use** starts no session and changes nothing. The screen says "Check your email", and the email says an account exists and links to sign in. This does reveal that the email is known, which T10 accepts. The limit on sign-ups for each IP slows anyone testing a list.
-- **The first owner** is made with `npx convex run admin/bootstrap:createOwner '{"email":"...","name":"..."}'`. It is an internal function, works only while no owner exists, and sends an invitation. No password is ever typed into a script.
+- **The first owner** is made with `pnpm exec convex run admin/bootstrap:createOwner '{"email":"...","name":"..."}'`. It is an internal function, works only while no owner exists, and sends an invitation. No password is ever typed into a script.
 - **New admins** come only from an owner's invitation in `/admin/team`. The sign-up path always writes `role: "student"` and ignores any role it is sent.
 - **The last owner** cannot be removed or demoted.
 - **Name changes** after a certificate is issued do not alter that certificate.

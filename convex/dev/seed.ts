@@ -7,7 +7,7 @@ import { seedFaqs, seedPlans, seedStudents } from "./people";
 const DAY = 24 * 60 * 60 * 1000;
 
 /**
- * Fills an empty development deployment: npx convex run dev/seed:run
+ * Fills an empty development deployment: pnpm exec convex run dev/seed:run
  * Quizzes, assignments and videos join in the phases that build them.
  */
 export const run = internalMutation({

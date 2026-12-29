@@ -25,7 +25,7 @@ Each doc also has its own list of tests that must exist. Those are part of the p
 
 ### Seed data
 
-`npx convex run dev/seed:run` fills a development deployment with the six courses in `18-courses.md`, and the people and scores used in the design. It must refuse to run when `EMAIL_TEST_MODE` is `false`, which marks production.
+`pnpm exec convex run dev/seed:run` fills a development deployment with the six courses in `18-courses.md`, and the people and scores used in the design. It must refuse to run when `EMAIL_TEST_MODE` is `false`, which marks production.
 
 ## Security
 

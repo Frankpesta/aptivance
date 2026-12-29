@@ -102,7 +102,7 @@ To refresh cached pages, Convex calls `POST /api/revalidate` with `REVALIDATE_SE
 
 ## Environment variables
 
-**Convex** (`npx convex env set`). Use separate values for development and production.
+**Convex** (`pnpm exec convex env set`). Use separate values for development and production.
 
 | Name | Purpose |
 |---|---|
