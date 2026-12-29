@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<div style="display: flex; flex-wrap: wrap; min-height: 940px">
+<aside style="flex: 1 1 240px; background: #46122F; color: #fff; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<a href="AdminHome.dc.html" style="display: flex; align-items: center; gap: 11px; padding: 0 14px; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#F1C6CD"></rect><rect x="11" y="6" width="7" height="23" fill="#F1C6CD"></rect><rect x="21" y="1" width="7" height="28" fill="#fff"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Admin" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="AdminHome.dc.html" aria-current="page" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: #FFB81C">Overview</a>
+<a href="AdminCourses.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Courses</a>
+<a href="AdminGrading.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Grading<span style="float: right; font-size: 15px">6</span></a>
+<a href="AdminStudents.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Students</a>
+<a href="AdminPlans.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Plans</a>
+<a href="AdminLive.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Live sessions</a>
+<a href="AdminSite.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Website</a>
+</nav>
+<div style="margin-top: auto; padding: 14px; font-size: 16px; line-height: 1.35"><strong>Florence</strong><br><span style="color: #F1C6CD">Admin</span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 32px"><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">How Aptivance is doing</h1><div role="group" aria-label="Period" style="display: flex; gap: 6px"><sc-for list="{{ periods }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="font: inherit; font-weight: 600; font-size: 16px; padding: 11px 16px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer; background: {{ p.bg }}; color: {{ p.fg }}">{{ p.name }}</button></sc-for></div></div>
+<section style="display: flex; flex-wrap: wrap; background: #46122F; color: #fff"><div style="flex: 2 1 300px; padding: 28px clamp(20px, 2.4vw, 34px)"><span style="color: #F1C6CD">Revenue</span><div style="font-size: clamp(40px, 5vw, 68px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700">{{ revenue }}</div><span style="color: #F6E4E6">{{ split }}</span></div><div style="flex: 1 1 170px; padding: 28px clamp(20px, 2.4vw, 34px); background: #6B2A4C"><span style="color: #F6E4E6">New enrolments</span><div style="font-size: clamp(34px, 3.6vw, 48px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 700">{{ enrol }}</div></div><a href="AdminGrading.dc.html" style="flex: 1 1 170px; padding: 28px clamp(20px, 2.4vw, 34px); background: #FFB81C; color: #2E0A1F"><span>Waiting for a grade</span><div style="font-size: clamp(34px, 3.6vw, 48px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 700">6</div><span style="text-decoration: underline">Start grading</span></a></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">Website visits</h2><span aria-live="polite"><strong style="font-size: 20px">{{ visits }}</strong> <span style="color: #6F5A65">{{ visitNote }}</span></span></div><div onMouseLeave="{{ leave }}" style="border-bottom: 1.5px solid #46122F"><svg viewBox="0 0 1000 230" preserveAspectRatio="none" role="img" aria-label="Line chart of website visits over the chosen period" style="display: block; width: 100%; height: 230px"><path d="M0 76h1000M0 153h1000" stroke="#E9DBE0" stroke-width="1" vector-effect="non-scaling-stroke"></path><path d="{{ area }}" fill="#F6E4E6"></path><path d="{{ line }}" fill="none" stroke="#8A2C55" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path d="{{ cross }}" stroke="#46122F" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><sc-for list="{{ hits }}" as="p" hint-placeholder-count="30"><rect x="{{ p.x }}" y="0" width="{{ p.w }}" height="230" fill="transparent" onMouseEnter="{{ p.over }}"></rect></sc-for></svg></div><div style="display: flex; justify-content: space-between; font-size: 15px; color: #6F5A65"><span>{{ from }}</span><span>18 January</span></div></section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px"><section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">Enrolments by course</h2><div style="display: flex; flex-direction: column; gap: 13px"><sc-for list="{{ courses }}" as="c" hint-placeholder-count="6"><div><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ c.name }}</span><strong>{{ c.n }}</strong></div><div style="height: 12px; margin-top: 5px; width: {{ c.w }}; background: #8A2C55; border-radius: 0 4px 4px 0"></div></div></sc-for></div></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">Students who finish</h2><div style="display: flex; flex-direction: column; gap: 13px"><sc-for list="{{ courses }}" as="c" hint-placeholder-count="6"><div><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ c.name }}</span><strong>{{ c.done }}</strong></div><div style="height: 12px; margin-top: 5px; background: #F6E4E6"><div style="height: 12px; width: {{ c.done }}; background: #46122F; border-radius: 0 4px 4px 0"></div></div></div></sc-for></div></section></div>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">Latest payments</h2><div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 720px"><thead><tr><th scope="col" style="text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #59414D; border-bottom: 2px solid #46122F; width: 22%">Student</th><th scope="col" style="text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #59414D; border-bottom: 2px solid #46122F; width: 34%">Course</th><th scope="col" style="text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #59414D; border-bottom: 2px solid #46122F; width: 16%">Plan</th><th scope="col" style="text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #59414D; border-bottom: 2px solid #46122F; width: 14%">Amount</th><th scope="col" style="text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #59414D; border-bottom: 2px solid #46122F; width: 14%">When</th></tr></thead><tbody><tr><th scope="row" style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400; font-weight: 600">Ngozi Eze</th><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Customer Relationship</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Learn</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">₦45,000</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Today, 11:42</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400; font-weight: 600">Daniel Mensah</th><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">CRM Management</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Learn + Live</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">₦95,000</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Today, 09:15</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400; font-weight: 600">Halima Yusuf</th><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Lead Generation</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Learn</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">₦45,000</td><td style="text-align: left; padding: 15px 14px; border-bottom: 1px solid #E9DBE0; vertical-align: top; font-weight: 400">Yesterday</td></tr>
+</tbody></table></div></section>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1366}}'>
+class Component extends DCLogic {
+state = { p: 1, hov: null };
+renderVals() {
+const P = [{ name: '7 days', n: 7, learn: 35, live: 8, c: [11, 9, 8, 6, 5, 4], from: '12 January' }, { name: '30 days', n: 30, learn: 150, live: 36, c: [48, 39, 34, 28, 21, 16], from: '20 December' }, { name: '90 days', n: 90, learn: 410, live: 102, c: [131, 108, 94, 77, 58, 44], from: '21 October' }];
+const N = ['Project Management', 'Prompt Engineering', 'Executive Assistance', 'Lead Generation', 'CRM Management', 'Customer Relationship'], F = [68, 74, 71, 59, 63, 77];
+const cur = P[this.state.p], n = cur.n, hov = this.state.hov;
+const v = Array.from({ length: n }, (_, i) => { const a = 90 - n + i; return Math.round(190 + a * 1.9 + 46 * Math.sin(a * 0.9) + 22 * Math.sin(a * 2.3)); });
+const X = (i) => i * 1000 / (n - 1), Y = (k) => 230 - k * 230 / 480;
+const line = v.map((k, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(k).toFixed(1)).join('');
+const money = (k) => '₦' + k.toLocaleString('en-NG'), sum = v.reduce((a, b) => a + b, 0), w = 1000 / (n - 1);
+const day = (i) => { const d = new Date(2027, 0, 18 - (n - 1 - i)); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
+return { periods: P.map((x, i) => ({ name: x.name, on: i === this.state.p, bg: i === this.state.p ? '#46122F' : '#fff', fg: i === this.state.p ? '#fff' : '#46122F', pick: () => this.setState({ p: i, hov: null }) })),
+revenue: money(cur.learn * 45000 + cur.live * 95000), split: cur.learn + ' on Learn, ' + cur.live + ' on Learn + Live', enrol: cur.learn + cur.live, from: cur.from,
+visits: (hov === null ? sum : v[hov]).toLocaleString('en-NG'), visitNote: hov === null ? 'in ' + cur.name : 'on ' + day(hov),
+line, area: line + 'L1000 230L0 230Z', cross: hov === null ? 'M0 0' : 'M' + X(hov) + ' 0V230', leave: () => this.setState({ hov: null }),
+hits: v.map((_, i) => ({ x: X(i) - w / 2, w, over: () => this.setState({ hov: i }) })),
+courses: N.map((name, i) => ({ name, n: cur.c[i], w: (cur.c[i] / cur.c[0] * 100) + '%', done: F[i] + '%' })) };
+}
+}
+</script>
+</body>
+</html>

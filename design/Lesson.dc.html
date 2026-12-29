@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<div style="display: flex; flex-wrap: wrap; min-height: 940px">
+<aside style="flex: 1 1 240px; background: #F6E4E6; color: #46122F; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<a href="StudentHome.dc.html" style="display: flex; align-items: center; gap: 11px; padding: 0 14px; color: #46122F; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#B4567D"></rect><rect x="11" y="6" width="7" height="23" fill="#B4567D"></rect><rect x="21" y="1" width="7" height="28" fill="#46122F"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Student" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="StudentHome.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Home</a>
+<a href="Lesson.dc.html" aria-current="page" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: #46122F">My course</a>
+<a href="LiveSessions.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Live sessions</a>
+<a href="Results.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Grades and certificates</a>
+<a href="Payments.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Payments</a>
+</nav>
+<div style="margin-top: auto; padding: 14px; font-size: 16px; line-height: 1.35"><strong>Tunde Bakare</strong><br><span style="color: #6F3F55">Learn + Live plan</span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline"><span style="color: #6F5A65">Project Management, module 5 of 8</span><strong>{{ done }} of 4 lessons done</strong></div>
+<div style="display: flex; flex-wrap: wrap; gap: 36px"><div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 24px">
+<div style="position: relative; background: #46122F; aspect-ratio: 16 / 9; overflow: hidden"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 330h800v120H0z" fill="#2E0A1F"></path><path d="M120 60h230v150H120z" fill="#6B2A4C"></path><path d="M140 80h110M140 104h170M140 128h140" stroke="#D98AA0" stroke-width="7"></path><circle cx="300" cy="215" r="44" fill="#F1C6CD"></circle><path d="M215 420c0-96 32-146 85-146s85 50 85 146z" fill="#F1C6CD"></path><circle cx="520" cy="215" r="44" fill="#B4567D"></circle><path d="M435 420c0-96 32-146 85-146s85 50 85 146z" fill="#B4567D"></path><path d="M150 372h520v28H150z" fill="#FFB81C"></path></svg><button type="button" onClick="{{ play }}" aria-label="{{ playLabel }}" style="position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border: 0; border-radius: 50%; background: #FFB81C; cursor: pointer; display: flex; align-items: center; justify-content: center"><sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M10 4l22 14-22 14z" fill="#46122F"></path></svg></sc-if><sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 5h8v26H7zM21 5h8v26h-8z" fill="#46122F"></path></svg></sc-if></button><div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; color: #fff; display: flex; align-items: center; gap: 14px; background: #2E0A1F; font-size: 15px"><span>5:36</span><div style="flex: 1; height: 5px; background: #8A4A69"><div style="width: 40%; height: 100%; background: #FFB81C"></div></div><span>14:00</span></div></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">Hard conversations</h1><button type="button" onClick="{{ mark }}" aria-pressed="{{ marked }}" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">{{ markText }}</button></div>
+<p style="margin: 0; max-width: 68ch; font-size: 18px; color: #59414D">When work slips, the talk you avoid costs more than the talk you have. This lesson gives you a three-part opening: what you saw, what it affects, and what you need by when.</p>
+<section style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid #46122F">Files for this lesson</h2><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #E9DBE0"><span><strong>Conversation planner</strong><br><span style="color: #6F5A65">PDF, 240 KB</span></span><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Download</button></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0"><span><strong>Case study: the late supplier</strong><br><span style="color: #6F5A65">PDF, read online only</span></span><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Open</button></div></section></div>
+<aside aria-label="Module outline" style="flex: 1 1 290px; display: flex; flex-direction: column; gap: 20px"><div style="background: #F6E4E6; padding: 22px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 8px">Teams</h2><sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #D9A3B0"><span aria-hidden="true" style="flex: 0 0 22px; height: 22px; border-radius: 50%; box-sizing: border-box; border: 2px solid #46122F; background: {{ r.fill }}"></span><span style="flex: 1; font-weight: {{ r.w }}">{{ r.name }}</span><span style="font-size: 15px; color: #6F3F55">{{ r.side }}</span></div></sc-for><a href="Quiz.dc.html" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer; display: block; text-align: center; margin-top: 14px">Take the Teams quiz</a><p style="margin: 10px 0 0; font-size: 15px; color: #6F3F55">Score 70 or more to open Reports.</p></div>
+<div style="border-top: 2px solid #46122F"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E9DBE0"><strong>Reports</strong><span style="color: #6F5A65">Locked</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E9DBE0"><strong>Closing</strong><span style="color: #6F5A65">Locked</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0"><strong>Final</strong><span style="color: #6F5A65">Locked</span></div></div></aside></div>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":988}}'>
+class Component extends DCLogic {
+state = { playing: false, marked: false };
+renderVals() {
+const { playing, marked } = this.state;
+const L = [['Who does what', '9 min'], ['Running a first meeting', '12 min'], ['Hard conversations', '14 min'], ['Keeping people informed', '8 min']];
+return { playing, paused: !playing, marked, playLabel: playing ? 'Pause video' : 'Play video', play: () => this.setState({ playing: !playing }), mark: () => this.setState({ marked: !marked }), markText: marked ? 'Lesson done. Undo' : 'Mark lesson as done', done: marked ? 3 : 2,
+rows: L.map((l, k) => { const d = k < 2 || (k === 2 && marked); return { name: l[0], w: k === 2 ? 700 : 400, fill: d ? '#46122F' : 'transparent', side: d ? 'Done' : l[1] }; }) };
+}
+}
+</script>
+</body>
+</html>

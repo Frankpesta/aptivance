@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<div style="display: flex; flex-wrap: wrap; min-height: 940px">
+<aside style="flex: 1 1 240px; background: #F6E4E6; color: #46122F; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<a href="StudentHome.dc.html" style="display: flex; align-items: center; gap: 11px; padding: 0 14px; color: #46122F; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#B4567D"></rect><rect x="11" y="6" width="7" height="23" fill="#B4567D"></rect><rect x="21" y="1" width="7" height="28" fill="#46122F"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Student" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="StudentHome.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Home</a>
+<a href="Lesson.dc.html" aria-current="page" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: #46122F">My course</a>
+<a href="LiveSessions.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Live sessions</a>
+<a href="Results.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Grades and certificates</a>
+<a href="Payments.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Payments</a>
+</nav>
+<div style="margin-top: auto; padding: 14px; font-size: 16px; line-height: 1.35"><strong>Tunde Bakare</strong><br><span style="color: #6F3F55">Learn + Live plan</span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="max-width: 860px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 30px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline"><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">Teams quiz</h1><span style="color: #6F5A65">4 questions, pass mark 70</span></div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 26px"><div style="height: 8px; background: #F6E4E6" role="progressbar" aria-label="Quiz progress" aria-valuenow="{{ num }}" aria-valuemin="1" aria-valuemax="4"><div style="height: 100%; width: {{ pct }}; background: #46122F"></div></div><div style="background: #F6E4E6; padding: clamp(22px, 3.4vw, 46px); display: flex; flex-direction: column; gap: 26px"><span style="color: #6F3F55; font-weight: 600">Question {{ num }} of 4</span><h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -0.028em; text-wrap: balance; font-size: clamp(25px, 2.6vw, 36px)">{{ ask }}</h2><div role="group" aria-label="Answers" style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="font: inherit; font-size: 19px; text-align: left; padding: 17px 20px; border: 2px solid {{ o.line }}; border-radius: 4px; background: {{ o.bg }}; color: {{ o.fg }}; cursor: pointer">{{ o.text }}</button></sc-for></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><button type="button" onClick="{{ back }}" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">{{ backText }}</button><button type="button" onClick="{{ next }}" disabled="{{ stuck }}" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer; opacity: {{ dim }}">{{ nextText }}</button></div></div></div></sc-if>
+<sc-if value="{{ finished }}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #46122F; color: #fff; padding: clamp(22px, 3.4vw, 46px); overflow: hidden; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end"><div style="position: relative; flex: 0 0 170px; height: 330px; display: flex; align-items: flex-end"><div style="width: 170px; height: {{ barH }}; min-height: 60px; background: {{ barC }}; color: #46122F; box-sizing: border-box; padding: 14px; display: flex; align-items: flex-end; font-size: 58px; line-height: 0.9; font-weight: 700; letter-spacing: -0.04em">{{ score }}</div><div style="position: absolute; left: -80px; width: 1200px; bottom: 224px; height: 4px; background: #FFB81C"></div></div><div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; position: relative"><h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -0.028em; text-wrap: balance">{{ verdict }}</h2><p style="margin: 0; font-size: 19px; color: #F6E4E6">{{ detail }}</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-if value="{{ passed }}" hint-placeholder-val="{{ false }}"><a href="StudentHome.dc.html" style="display: inline-block; background: #FFB81C; color: #46122F; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">Open Reports</a></sc-if><sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><a href="Lesson.dc.html" style="display: inline-block; background: #FFB81C; color: #46122F; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">Go over the lessons</a></sc-if><button type="button" onClick="{{ again }}" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer; background: transparent; color: #fff; border-color: #fff">Take it again</button></div></div></div></sc-if></div>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+state = { step: 0, picks: [null, null, null, null] };
+renderVals() {
+const Q = [
+['A task has two owners and keeps slipping. What do you do first?', ['Give it one named owner', 'Move the deadline', 'Do it yourself', 'Raise it at the next review'], 0],
+['What belongs at the top of a first meeting?', ['Everyone reads the full plan', 'The goal and what is decided today', 'A round of status updates', 'The budget'], 1],
+['A colleague misses a date for the second time. How do you open?', ['Ask the group what went wrong', 'Copy in their manager', 'Say what you saw and what it affects', 'Wait for a third time'], 2],
+['Who needs the weekly update?', ['Anyone who asks', 'Only the sponsor', 'The whole company', 'People who act on it or are affected by it'], 3]];
+const { step, picks } = this.state;
+const fin = step === 4, cur = Q[Math.min(step, 3)], p = picks[Math.min(step, 3)];
+const right = Q.filter((q, i) => picks[i] === q[2]).length, score = right * 25, ok = score >= 70;
+return { asking: !fin, finished: fin, num: Math.min(step + 1, 4), pct: (Math.min(step + 1, 4) * 25) + '%', ask: cur[0],
+opts: cur[1].map((text, i) => ({ text, on: p === i, line: p === i ? '#46122F' : '#D9A3B0', bg: p === i ? '#46122F' : '#fff', fg: p === i ? '#fff' : '#24121C', pick: () => { const n = picks.slice(); n[step] = i; this.setState({ picks: n }); } })),
+stuck: p === null, dim: p === null ? 0.45 : 1, nextText: step === 3 ? 'Submit answers' : 'Next question', backText: step === 0 ? 'Leave quiz' : 'Previous question',
+next: () => p !== null && this.setState({ step: step + 1 }), back: () => step > 0 && this.setState({ step: step - 1 }),
+score, passed: fin && ok, failed: fin && !ok, barH: (score * 3.2) + 'px', barC: ok ? '#FFB81C' : '#F1C6CD',
+verdict: ok ? 'You passed Teams' : 'Not there yet', detail: ok ? right + ' of 4 right. Module 6, Reports, is open.' : right + ' of 4 right. You need 3 to pass. Go over the lessons and take the quiz again when you are ready.',
+again: () => this.setState({ step: 0, picks: [null, null, null, null] }) };
+}
+}
+</script>
+</body>
+</html>

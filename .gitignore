@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.env*
+!.env.example
+.convex/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.lighthouseci/
+.claude/settings.local.json

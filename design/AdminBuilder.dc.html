@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<div style="display: flex; flex-wrap: wrap; min-height: 940px">
+<aside style="flex: 1 1 240px; background: #46122F; color: #fff; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<a href="AdminHome.dc.html" style="display: flex; align-items: center; gap: 11px; padding: 0 14px; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#F1C6CD"></rect><rect x="11" y="6" width="7" height="23" fill="#F1C6CD"></rect><rect x="21" y="1" width="7" height="28" fill="#fff"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Admin" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="AdminHome.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Overview</a>
+<a href="AdminCourses.dc.html" aria-current="page" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: #FFB81C">Courses</a>
+<a href="AdminGrading.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Grading<span style="float: right; font-size: 15px">6</span></a>
+<a href="AdminStudents.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Students</a>
+<a href="AdminPlans.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Plans</a>
+<a href="AdminLive.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Live sessions</a>
+<a href="AdminSite.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Website</a>
+</nav>
+<div style="margin-top: auto; padding: 14px; font-size: 16px; line-height: 1.35"><strong>Florence</strong><br><span style="color: #F1C6CD">Admin</span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px"><div><a href="AdminCourses.dc.html" style="color: #6F5A65">All courses</a><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">Project Management</h1></div><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="font-weight: 600">{{ status }}</span><a href="Course.dc.html" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Preview</a><button type="button" onClick="{{ publish }}" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">{{ pubText }}</button></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px"><section aria-label="Modules" style="flex: 1 1 250px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 8px">Modules</h2><sc-for list="{{ mods }}" as="m" hint-placeholder-count="8"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="font: inherit; text-align: left; display: flex; align-items: center; gap: 14px; padding: 13px 14px; border: 0; cursor: pointer; background: {{ m.bg }}; color: {{ m.fg }}"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M2 3h2M8 3h2M2 9h2M8 9h2M2 15h2M8 15h2" stroke="currentColor" stroke-width="3"></path></svg><strong style="flex: 1">{{ m.name }}</strong><span style="font-size: 15px">{{ m.test }}</span></button></sc-for><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer; margin-top: 8px">Add module</button></section>
+<section style="flex: 999 1 460px; display: flex; flex-direction: column; gap: 28px"><label style="font-weight: 600">Module name<input id="mod-name" type="text" value="{{ name }}" onChange="{{ rename }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff; font-size: 22px; font-weight: 600"></label>
+<div><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid #46122F">Lessons and files</h2><sc-for list="{{ files }}" as="f" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 13px 0; border-bottom: 1px solid #E9DBE0"><span style="flex: 1 1 220px"><strong>{{ f.name }}</strong><br><span style="color: #6F5A65">{{ f.kind }}</span></span><button type="button" role="switch" aria-checked="{{ f.on }}" aria-label="{{ f.label }}" onClick="{{ f.flip }}" style="font: inherit; font-size: 16px; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 9px 0; cursor: pointer; color: #24121C"><span>{{ f.text }}</span><span aria-hidden="true" style="width: 50px; height: 28px; border-radius: 14px; background: {{ f.track }}; position: relative; display: block"><span style="position: absolute; top: 3px; left: {{ f.x }}; width: 22px; height: 22px; border-radius: 50%; background: #fff"></span></span></button></div></sc-for><div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 16px"><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Add video</button><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Add text</button><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Upload file</button></div></div>
+<div style="background: #F6E4E6; padding: 26px; display: flex; flex-direction: column; gap: 20px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">Test at the end</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px"><label style="font-weight: 600">Type<select id="test-type" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"><option>Quiz</option><option>Assignment</option></select></label><label style="font-weight: 600">Pass mark: {{ mark }}<input id="pass-mark" type="range" min="40" max="100" step="5" value="{{ mark }}" onChange="{{ setMark }}" style="display: block; width: 100%; height: 44px; margin: 8px 0 0; accent-color: #46122F"></label></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><span>4 questions, unlimited tries</span><button type="button" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">Edit questions</button></div></div></section></div>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1085}}'>
+class Component extends DCLogic {
+state = { i: 4, pub: true, mark: 70, names: ['Scope', 'Plans', 'Costs', 'Risk', 'Teams', 'Reports', 'Closing', 'Final'], on: { 0: false, 1: true, 2: false, 3: true, 4: false } };
+renderVals() {
+const { i, pub, mark, names, on } = this.state;
+const T = ['Quiz', 'Quiz', 'Assignment', 'Quiz', 'Quiz', 'Assignment', 'Quiz', 'Assignment'];
+const F = [['Who does what', 'Video, 9 minutes'], ['Role chart template', 'PDF, 180 KB'], ['Hard conversations', 'Video, 14 minutes'], ['Conversation planner', 'PDF, 240 KB'], ['Case study: the late supplier', 'PDF, 310 KB']];
+return { status: pub ? 'Published' : 'Draft, hidden from students', pubText: pub ? 'Unpublish' : 'Publish', publish: () => this.setState({ pub: !pub }), mark, setMark: (e) => this.setState({ mark: Number(e.target.value) }),
+name: names[i], rename: (e) => { const n = names.slice(); n[i] = e.target.value; this.setState({ names: n }); },
+mods: names.map((name, k) => ({ name, test: T[k], on: k === i, bg: k === i ? '#46122F' : '#F6E4E6', fg: k === i ? '#fff' : '#46122F', pick: () => this.setState({ i: k }) })),
+files: F.map((f, k) => ({ name: f[0], kind: f[1], on: on[k], label: 'Allow download of ' + f[0], text: on[k] ? 'Students can download' : 'View only', track: on[k] ? '#17694A' : '#8E7480', x: on[k] ? '25px' : '3px', flip: () => this.setState({ on: { ...on, [k]: !on[k] } }) })) };
+}
+}
+</script>
+</body>
+</html>

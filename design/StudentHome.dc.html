@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<div style="display: flex; flex-wrap: wrap; min-height: 940px">
+<aside style="flex: 1 1 240px; background: #F6E4E6; color: #46122F; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<a href="StudentHome.dc.html" style="display: flex; align-items: center; gap: 11px; padding: 0 14px; color: #46122F; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#B4567D"></rect><rect x="11" y="6" width="7" height="23" fill="#B4567D"></rect><rect x="21" y="1" width="7" height="28" fill="#46122F"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Student" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="StudentHome.dc.html" aria-current="page" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: #46122F">Home</a>
+<a href="Lesson.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">My course</a>
+<a href="LiveSessions.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Live sessions</a>
+<a href="Results.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Grades and certificates</a>
+<a href="Payments.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: transparent">Payments</a>
+</nav>
+<div style="margin-top: auto; padding: 14px; font-size: 16px; line-height: 1.35"><strong>Tunde Bakare</strong><br><span style="color: #6F3F55">Learn + Live plan</span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 32px"><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">Good afternoon, Tunde</h1></div>
+<section style="background: #46122F; color: #fff; padding: clamp(22px, 2.6vw, 38px); overflow: hidden; display: flex; flex-direction: column; gap: 30px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px"><div><span style="color: #F1C6CD">Project Management</span><h2 style="margin: 4px 0 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.08; letter-spacing: -0.025em">Module 5, Teams</h2></div><a href="Lesson.dc.html" style="display: inline-block; background: #FFB81C; color: #46122F; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer; font-size: 18px; padding: 15px 26px">Continue lesson 3</a></div>
+<div role="group" aria-label="Your eight modules" style="position: relative; height: 300px; display: flex; align-items: flex-end; gap: clamp(4px, 0.7vw, 10px)"><sc-for list="{{ mods }}" as="m" hint-placeholder-count="8"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" aria-label="{{ m.label }}" style="flex: 1 1 0; min-width: 0; height: {{ m.h }}; background: {{ m.bg }}; color: {{ m.fg }}; border: 0; outline-offset: 2px; font: inherit; text-align: left; padding: 10px clamp(3px, 0.8vw, 12px); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; line-height: 1.2; box-shadow: {{ m.ring }}"><strong style="font-size: clamp(16px, 1.9vw, 26px)">{{ m.score }}</strong><span class="mn" style="font-size: clamp(13px, 1.1vw, 16px); font-weight: 500">{{ m.name }}</span></button></sc-for><div aria-hidden="true" style="position: absolute; left: -60px; right: -60px; bottom: 196px; height: 3px; background: #FFB81C"></div><span aria-hidden="true" style="position: absolute; right: 0; bottom: 204px; color: #FFB81C; font-weight: 600; font-size: 16px">Pass mark 70</span></div>
+<p aria-live="polite" style="margin: 0; font-size: 18px"><strong>{{ sel }}</strong> <span style="color: #F6E4E6">{{ note }}</span></p></section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px">
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">Next live session</h2><div style="background: #FFB81C; color: #2E0A1F; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center"><div style="font-size: 52px; line-height: 0.9; font-weight: 700; letter-spacing: -0.04em">19</div><div style="flex: 1 1 170px"><strong style="font-size: 19px">Tuesday, 12:30 to 13:15</strong><br>One-on-one on module 5</div><a href="LiveSessions.dc.html" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">View session</a></div>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; margin-top: 14px">Your other courses</h2><a href="CourseCRM.dc.html" style="display: flex; gap: 18px; align-items: center"><span style="flex: 0 0 120px"><img src="/_blob/83a20397493ba871d5307578e690b331" alt="" style="display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; object-position: 50% 8%"></span><span><strong style="font-size: 19px; line-height: 1.25; display: block">CRM Management</strong><span style="color: #6F5A65">2 of 6 modules passed</span></span></a><a href="Results.dc.html" style="display: flex; gap: 18px; align-items: center"><span style="flex: 0 0 120px"><img src="/_blob/8f7dd60ee31108dc0a5d98aac28e1d24" alt="" style="display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; object-position: 50% 8%"></span><span><strong style="font-size: 19px; line-height: 1.25; display: block">Customer Relationship</strong><span style="color: #17694A; font-weight: 600">Finished, certificate ready</span></span></a></section>
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em">New for you</h2><div style="border-top: 2px solid #46122F"><div style="padding: 16px 0; border-bottom: 1px solid #E9DBE0"><strong>Costs assignment graded, 94</strong><p style="margin: 4px 0 0; color: #59414D">"Your variance note is clear. Next time, show the original estimate beside it."</p><span style="font-size: 15px; color: #6F5A65">Friday 15 January</span></div><div style="padding: 16px 0; border-bottom: 1px solid #E9DBE0"><strong>New worksheet in Teams</strong><p style="margin: 4px 0 0; color: #59414D">A one-page template for running a first team meeting.</p><span style="font-size: 15px; color: #6F5A65">Thursday 14 January</span></div><div style="padding: 16px 0"><strong>Session booked</strong><p style="margin: 4px 0 0; color: #59414D">Tuesday 19 January at 12:30. We will email you an hour before.</p><span style="font-size: 15px; color: #6F5A65">Wednesday 13 January</span></div></div></section></div>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1155}}'>
+class Component extends DCLogic {
+state = { i: 4 };
+renderVals() {
+const M = [['Scope',82,'Passed first time'],['Plans',76,'Passed first time'],['Costs',94,'Assignment, passed'],['Risk',79,'Passed on the second try, first score 62'],['Teams',null,'2 of 4 lessons done'],['Reports',null,'Opens when you pass Teams'],['Closing',null,'Opens when you pass Reports'],['Final',null,'Opens when you pass Closing']];
+const i = this.state.i;
+return { sel: M[i][0] + '.', note: M[i][2] + '.', mods: M.map((m, k) => {
+const done = m[1] !== null, now = k === 4;
+return { name: m[0], score: done ? String(m[1]) : '', on: k === i, label: m[0] + ', ' + m[2], h: done ? (m[1] * 2.8) + 'px' : now ? '130px' : '62px',
+bg: done ? (k % 2 ? '#F1C6CD' : '#F6E4E6') : now ? '#B4567D' : '#6B2A4C', fg: done ? '#46122F' : '#fff', ring: k === i ? 'inset 0 -6px 0 #FFB81C' : 'none', pick: () => this.setState({ i: k }) }; }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in or create an account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+
+<div style="display: flex; flex-wrap: wrap; min-height: 900px"><section style="flex: 1 1 460px; background: #46122F; color: #fff; box-sizing: border-box; display: flex; flex-direction: column"><div style="padding: 32px clamp(20px, 4vw, 56px) 44px; display: flex; flex-direction: column; gap: 56px"><a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #fff; font-size: 24px; font-weight: 700"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#F1C6CD"></rect><rect x="11" y="6" width="7" height="23" fill="#F1C6CD"></rect><rect x="21" y="1" width="7" height="28" fill="#fff"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a><p style="margin: 0; font-size: clamp(34px, 4vw, 58px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; max-width: 560px">The next thing you learn is waiting</p></div><div aria-hidden="true" style="flex: 1; min-height: 380px; display: flex; overflow: hidden"><div style="flex: 1 1 0; min-width: 0; position: relative; overflow: hidden"><div style="position: absolute; inset: 0"><img src="/_blob/abd1374adacf5377667a281d865fca2f" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: #FFB81C; "></div></div><div style="flex: 1 1 0; min-width: 0; position: relative; overflow: hidden"><div style="position: absolute; inset: 0"><img src="/_blob/83a20397493ba871d5307578e690b331" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: #1D5C63; "></div></div><div style="flex: 1 1 0; min-width: 0; position: relative; overflow: hidden"><div style="position: absolute; inset: 0"><img src="/_blob/8f7dd60ee31108dc0a5d98aac28e1d24" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: #CFE3E1; "></div></div></div></section>
+<section style="flex: 1 1 460px; display: flex; align-items: center; justify-content: center; padding: 56px 20px; box-sizing: border-box"><form style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 22px"><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">{{ title }}</h1><sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}"><label style="font-weight: 600">Full name<input id="a-name" type="text" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"><span style="font-weight: 400; font-size: 15px; color: #6F5A65">Spell it the way you want it on your certificate.</span></label></sc-if><label style="font-weight: 600">Email<input id="a-email" type="email" autocomplete="email" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"></label><label style="font-weight: 600">Password<input id="a-pass" type="password" autocomplete="current-password" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"></label><sc-if value="{{ isOld }}" hint-placeholder-val="{{ true }}"><a href="Contact.dc.html" style="align-self: flex-start; text-decoration: underline; text-underline-offset: 4px; padding: 6px 0">Forgot your password?</a></sc-if><a href="StudentHome.dc.html" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer; text-align: center; font-size: 18px; padding: 16px">{{ action }}</a><button type="button" onClick="{{ flip }}" style="font: inherit; background: none; border: 0; color: #46122F; font-weight: 600; padding: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px">{{ other }}</button></form></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+state = { isNew: false };
+renderVals() {
+const n = this.state.isNew;
+return { isNew: n, isOld: !n, title: n ? 'Create your account' : 'Sign in', action: n ? 'Create account' : 'Sign in', other: n ? 'I already have an account' : 'I am new here. Create an account', flip: () => this.setState({ isNew: !n }) };
+}
+}
+</script>
+</body>
+</html>

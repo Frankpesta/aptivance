@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<div style="display: flex; flex-wrap: wrap; min-height: 940px">
+<aside style="flex: 1 1 240px; background: #46122F; color: #fff; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<a href="AdminHome.dc.html" style="display: flex; align-items: center; gap: 11px; padding: 0 14px; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#F1C6CD"></rect><rect x="11" y="6" width="7" height="23" fill="#F1C6CD"></rect><rect x="21" y="1" width="7" height="28" fill="#fff"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Admin" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="AdminHome.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Overview</a>
+<a href="AdminCourses.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Courses</a>
+<a href="AdminGrading.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Grading<span style="float: right; font-size: 15px">6</span></a>
+<a href="AdminStudents.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Students</a>
+<a href="AdminPlans.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Plans</a>
+<a href="AdminLive.dc.html" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #fff; background: transparent">Live sessions</a>
+<a href="AdminSite.dc.html" aria-current="page" style="flex: 1 1 130px; padding: 11px 14px; border-radius: 4px; font-weight: 500; color: #46122F; background: #FFB81C">Website</a>
+</nav>
+<div style="margin-top: auto; padding: 14px; font-size: 16px; line-height: 1.35"><strong>Florence</strong><br><span style="color: #F1C6CD">Admin</span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 32px"><h1 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.025em">Website</h1><button type="button" onClick="{{ save }}" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer">{{ saveText }}</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 36px; align-items: start"><section style="display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer; padding: 10px 16px; font-size: 16px">Banner</span><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Page text</button><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Testimonials</button><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Questions</button><button type="button" style="display: inline-block; background: #fff; color: #46122F; font: inherit; font-weight: 600; font-size: 16px; padding: 11px 18px; border: 1.5px solid #46122F; border-radius: 4px; cursor: pointer">Course order</button></div><label style="font-weight: 600">Headline<input id="w-head" type="text" value="{{ head }}" onChange="{{ setHead }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff; font-size: 19px"></label><label style="font-weight: 600">Text under the headline<textarea id="w-text" rows="5" value="{{ text }}" onChange="{{ setText }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff; resize: vertical"></textarea></label><label style="font-weight: 600">Button<input id="w-btn" type="text" value="{{ btn }}" onChange="{{ setBtn }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"></label></section>
+<section aria-label="Preview" style="display: flex; flex-direction: column; gap: 10px"><strong>Preview</strong><div style="border: 1px solid #E9DBE0; display: flex; flex-wrap: wrap"><div style="flex: 1.2 1 230px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px"><div style="font-size: clamp(32px, 3.2vw, 46px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; color: #46122F; overflow-wrap: anywhere">{{ head }}</div><p style="margin: 0; color: #59414D">{{ text }}</p><span style="align-self: flex-start; background: #46122F; color: #fff; font-weight: 600; padding: 12px 20px; border-radius: 4px">{{ btn }}</span></div><div aria-hidden="true" style="flex: 1 1 180px; min-height: 340px; background: #FFB81C"><img src="/_blob/abd1374adacf5377667a281d865fca2f" alt="" style="display: block; width: 100%; height: 100%; max-height: 420px; object-fit: cover; object-position: 50% 0"></div></div></section></div>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+state = { head: 'Be the one who runs the project.', text: 'Plan it, cost it, lead the team and hand it over finished.', btn: 'Choose a course', saved: false };
+renderVals() {
+const s = this.state;
+return { head: s.head, text: s.text, btn: s.btn, saveText: s.saved ? 'Published' : 'Publish changes', save: () => this.setState({ saved: true }), setHead: (e) => this.setState({ head: e.target.value, saved: false }), setText: (e) => this.setState({ text: e.target.value, saved: false }), setBtn: (e) => this.setState({ btn: e.target.value, saved: false }) };
+}
+}
+</script>
+</body>
+</html>

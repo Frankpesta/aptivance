@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#46122F;text-decoration:none}a:hover{color:#8A2C55}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C98200;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:16px}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media(max-width:640px){.mn{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Familjen Grotesk', 'Trebuchet MS', sans-serif; color: #24121C; font-size: 17px; line-height: 1.5; background: #fff; overflow-x: clip">
+<header style="background: #fff; padding: 0 max(4vw, 20px)"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 18px 0">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 700; letter-spacing: -0.02em"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#B4567D"></rect><rect x="11" y="6" width="7" height="23" fill="#B4567D"></rect><rect x="21" y="1" width="7" height="28" fill="#46122F"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 17px; font-weight: 500">
+<a href="Courses.dc.html" style="padding: 10px 0; box-shadow: inset 0 0px 0 #FFB81C">Courses</a>
+<a href="Pricing.dc.html" style="padding: 10px 0; box-shadow: inset 0 0px 0 #FFB81C">Prices</a>
+<a href="About.dc.html" style="padding: 10px 0; box-shadow: inset 0 0px 0 #FFB81C">About</a>
+<a href="Contact.dc.html" aria-current="page" style="padding: 10px 0; box-shadow: inset 0 -3px 0 #FFB81C">Contact</a>
+<a href="SignIn.dc.html" style="padding: 10px 0; box-shadow: inset 0 0px 0 #FFB81C">Sign in</a>
+<a href="Courses.dc.html" style="color: #fff; background: #46122F; padding: 12px 20px; border-radius: 4px; font-weight: 600">Choose a course</a></nav></div></header>
+<section style="background: #CFE3E1; padding: clamp(48px, 6vw, 88px) max(4vw, 20px) clamp(56px, 7vw, 104px)"><div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 72px"><div style="display: flex; flex-direction: column; gap: 28px"><h1 style="margin: 0; font-size: clamp(38px, 5.4vw, 78px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance">Tell us what you want to change</h1><p style="margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; text-wrap: pretty; max-width: 480px">A new role, a business that runs better, a team that needs training. Say where you are now and we will suggest where to start.</p><dl style="margin: 0; display: grid; gap: 4px; font-size: 20px"><dt style="font-weight: 600">Email</dt><dd style="margin: 0 0 14px">[Aptivance email address]</dd><dt style="font-weight: 600">Phone and WhatsApp</dt><dd style="margin: 0">[Aptivance phone number]</dd></dl></div>
+<form style="background: #fff; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; gap: 20px"><label style="font-weight: 600">Your name<input id="c-name" type="text" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"></label><label style="font-weight: 600">Email<input id="c-email" type="email" autocomplete="email" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"></label><label style="font-weight: 600">I want to<select id="c-topic" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff"><option>Move up where I work</option><option>Change to a new field</option><option>Run my business better</option><option>Train my team</option><option>Ask about a payment</option></select></label><label style="font-weight: 600">Tell us a little more<textarea id="c-msg" rows="5" style="display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 13px 14px; border: 1.5px solid #9C7F8B; border-radius: 4px; font: inherit; font-weight: 400; font-size: 16px; color: #24121C; background: #fff; resize: vertical"></textarea></label><sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 14px 16px; background: #DDF0E7; color: #0E4B35; font-weight: 600">Message sent. We will reply by email.</p></sc-if><button type="button" onClick="{{ send }}" style="display: inline-block; background: #46122F; color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer; font-size: 19px; padding: 17px">Send message</button></form></div></section><footer style="background: #46122F; color: #fff; padding: 52px max(4vw, 20px) 36px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 64px"><div style="display: flex; flex-direction: column; gap: 14px"><a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #fff; font-size: 28px; font-weight: 700"><svg width="36" height="36" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="7" height="17" fill="#F1C6CD"></rect><rect x="11" y="6" width="7" height="23" fill="#F1C6CD"></rect><rect x="21" y="1" width="7" height="28" fill="#fff"></rect><rect x="0" y="15" width="30" height="3" fill="#FFB81C"></rect></svg>Aptivance</a><span style="color: #F1C6CD; font-size: 15px">Course outlines, people, dates and prices on this design are samples.</span></div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 28px"><a href="Courses.dc.html" style="color: #fff; padding: 10px 0">Courses</a><a href="Pricing.dc.html" style="color: #fff; padding: 10px 0">Prices</a><a href="About.dc.html" style="color: #fff; padding: 10px 0">About</a><a href="Contact.dc.html" style="color: #fff; padding: 10px 0">Contact</a><a href="Verify.dc.html" style="color: #fff; padding: 10px 0">Check a certificate</a><a href="SignIn.dc.html" style="color: #fff; padding: 10px 0">Sign in</a></nav></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1097}}'>
+class Component extends DCLogic {
+state = { sent: false };
+renderVals() { return { sent: this.state.sent, send: () => this.setState({ sent: true }) }; }
+}
+</script>
+</body>
+</html>
