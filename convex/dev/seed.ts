@@ -1,6 +1,7 @@
 import { v } from "convex/values";
 import type { Id } from "../_generated/dataModel";
 import { internalMutation } from "../_generated/server";
+import { requireDevelopment } from "../lib/env";
 import { seedCourses, seedFields } from "./courses";
 import { seedFaqs, seedPlans, seedStudents } from "./people";
 
@@ -14,9 +15,7 @@ export const run = internalMutation({
   args: {},
   returns: v.string(),
   handler: async (ctx) => {
-    if (process.env.EMAIL_TEST_MODE === "false") {
-      throw new Error("Refused. EMAIL_TEST_MODE is false, which marks production.");
-    }
+    requireDevelopment();
     if (await ctx.db.query("users").first()) {
       return "This deployment already has people in it, so nothing was changed.";
     }

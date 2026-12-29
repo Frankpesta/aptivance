@@ -126,7 +126,7 @@ Own payments. "Receipt" opens a print page with the reference, course, plan, amo
 
 ### Account, `/learn/account`, not drawn
 
-Name, with a note that it is printed on certificates. Phone, country, password. "Sign out of other devices."
+Name, with a note that it is printed on certificates. Phone, country, password. "Sign out of other devices." Admins get the same page at `/admin/account`. Both are opened from under the person's name in the sidebar.
 
 ## Admin area
 

@@ -15,6 +15,7 @@ Who may call: **anyone**, **student** (signed in), **enrolled** (live access to 
 | `auth/account.updateProfile` | M | student | Name, phone, country |
 | `auth/account.resendVerification` | M | student | Rate limited |
 | `auth/account.confirmEmail` | M | anyone | Takes the token |
+| `auth/account.signOutOthers` | M | student | Ends every session except this one |
 
 ## catalogue
 
@@ -116,8 +117,10 @@ Who may call: **anyone**, **student** (signed in), **enrolled** (live access to 
 | `analytics/admin.overview` | Q | admin | Range and optional course |
 | `admin/students.search`, `get` | Q | admin | |
 | `admin/students.setStatus`, `grantAccess`, `revokeAccess` | M | admin | Needs a reason. Written to the audit log |
-| `admin/team.invite`, `remove` | M | owner | |
-| `admin/settings.update` | M | owner | |
+| `admin/team.list` | Q | owner | Admins, and invitations waiting |
+| `admin/team.invite`, `remove` | M | owner | Inviting again sends a fresh link |
+| `admin/settings.get` | Q | owner | |
+| `admin/settings.update` | M | owner | US dollar prices and support email |
 
 `grantAccess` covers a student who paid by bank transfer outside Paystack. It creates an enrolment and a payment of kind `manual` with amount 0, so revenue is not overstated. What the student paid goes in `offlineAmount`, so a later upgrade charges the right difference.
 

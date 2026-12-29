@@ -37,7 +37,7 @@ export const resend: Resend = new Resend(components.resend, {
 });
 ```
 
-`testMode` is on by default and blocks real addresses. **Set `EMAIL_TEST_MODE=false` in production only.** Forgetting this is the most likely reason that no email arrives at launch.
+`testMode` is on by default. While it is on, nothing is sent: `convex/emails/queue.ts` keeps each email in the `devOutbox` table, and `pnpm exec convex run dev/outbox:latest '{"to":"..."}'` prints the newest, with their links. **Set `EMAIL_TEST_MODE=false` in production only.** Forgetting this is the most likely reason that no email arrives at launch.
 
 Mount `resend.handleResendEventWebhook` at `/webhooks/resend` in `convex/http.ts`, and turn on all `email.*` events in Resend.
 

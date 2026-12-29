@@ -11,6 +11,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # A stand-in, so the build works without a deployment. Sign-in tests skip themselves
+  NEXT_PUBLIC_CONVEX_URL: https://example-stand-in-000.convex.cloud
+
 jobs:
   check:
     runs-on: ubuntu-latest

@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 export type ButtonVariant = "primary" | "accent" | "outline" | "outline-light" | "danger";
-export type ButtonSize = "small" | "regular" | "large";
+export type ButtonSize = "small" | "regular" | "large" | "form";
 
 const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-kola text-white hover:bg-kola-soft",
@@ -17,6 +17,8 @@ const SIZE: Record<ButtonSize, string> = {
   small: "px-[18px] py-[10.5px] text-[16px]",
   regular: "px-[22px] py-[13px] text-[17px]",
   large: "px-7 py-[17px] text-[19px]",
+  /** Fills the width of a short form */
+  form: "w-full px-[22px] py-4 text-[18px]",
 };
 
 function buttonClass(variant: ButtonVariant, size: ButtonSize, className?: string) {

@@ -487,6 +487,17 @@ export default defineSchema({
   })
     .index("by_actor", ["actorId"])
     .index("by_target", ["targetTable", "targetId"]),
+
+  // ---------- Development ----------
+  /** Emails that were not sent, because this is not production. Always empty in production. */
+  devOutbox: defineTable({
+    to: v.string(),
+    subject: v.string(),
+    text: v.string(),
+    key: v.string(),
+  })
+    .index("by_to", ["to"])
+    .index("by_key", ["key"]),
 });
 ```
 

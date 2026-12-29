@@ -64,10 +64,12 @@ app/
   admin/                  admin role only
     page.tsx              overview
     courses/  courses/[id]/  grading/  students/  students/[id]/
-    plans/  live/  website/  team/
+    plans/  live/  website/  team/  account/
   api/auth/[...action]/route.ts
   sitemap.ts  robots.ts  opengraph-image.tsx
 components/
+  app/                    the sidebar shell and account page both areas share
+  auth/                   sign-in forms and the Convex provider
   ui/                     Button, Field, Select, Switch, Table, Chip, Dialog, Toast
   brand/                  Logo, Portrait, PortraitPicker, Frieze, WorkSample, PassLine, ScoreColumn, ModuleColumns
   motion/                 client-only GSAP pieces
@@ -107,7 +109,7 @@ To refresh cached pages, Convex calls `POST /api/revalidate` with `REVALIDATE_SE
 | Name | Purpose |
 |---|---|
 | `SITE_URL` | `https://<domain>`, used in links and as the token issuer |
-| `JWT_PRIVATE_KEY` | ES256 private key, PKCS8 PEM |
+| `JWT_PRIVATE_KEY` | ES256 private key, PKCS8, on one line without its header. See `05-auth.md` |
 | `JWT_KID` | ID of the current signing key |
 | `JWT_JWKS` | Public key set as a `data:` URI |
 | `AUTH_SERVER_SECRET` | Proves a call came from our Next.js server |
